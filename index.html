@@ -260,14 +260,10 @@ footer nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14p
 footer nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center}
 footer nav a:hover{color:var(--gold)}
 
-/* ===== সহজ ধাপে ধাপে সাজানো (মোবাইল-ফার্স্ট) ===== */
+/* ===== সহজ সাজানো (মোবাইল-ফার্স্ট) ===== */
 :root{--radius:20px}
 body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 section{padding:40px 0 6px;scroll-margin-top:76px}
-.step-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(232,180,74,.14);border:1px solid var(--gold2);
-  color:var(--gold);font-weight:800;font-size:14.5px;border-radius:999px;padding:5px 14px;margin-bottom:10px}
-.step-pill i{font-style:normal;background:var(--gold);color:#241a08;width:24px;height:24px;border-radius:50%;
-  display:inline-flex;align-items:center;justify-content:center;font-size:15px}
 .sec-title{font-size:clamp(27px,6vw,38px)}
 .sec-sub{font-size:17px;margin-bottom:18px}
 
@@ -292,16 +288,6 @@ section{padding:40px 0 6px;scroll-margin-top:76px}
 .quick .q-ico{font-size:20px;line-height:1}
 .hero .social-row{margin-top:20px}
 .sbtn{min-height:56px;font-size:16.5px;padding:11px 18px}
-
-/* ৩ ধাপের সহজ গাইড */
-.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
-.guide .gstep{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
-  border-radius:20px;padding:18px 16px;text-align:center}
-.guide .gnum{width:46px;height:46px;margin:0 auto 9px;border-radius:50%;background:var(--gold);color:#241a08;
-  font-size:23px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.guide h3{font-size:18.5px;margin-bottom:3px}
-.guide p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
-@media(max-width:560px){.guide{gap:9px}.guide .gstep{padding:15px 9px}.guide h3{font-size:16.5px}.guide p{font-size:13.5px}}
 
 /* ঘরের কার্ড: বড়, পরিষ্কার, এক চাপ */
 .zones{gap:14px}
@@ -402,16 +388,8 @@ section{padding:40px 0 6px;scroll-margin-top:76px}
   </div>
 
   <main class="wrap">
-    <!-- সহজ গাইড -->
-    <div class="guide" aria-label="কীভাবে পাবেন">
-      <div class="gstep"><div class="gnum">১</div><h3>ঘর বেছে নিন</h3><p>ভয়েজ, ভিডিও, গল্প — পছন্দের ঘরে চাপ দিন</p></div>
-      <div class="gstep"><div class="gnum">২</div><h3>পছন্দেরটায় চাপ দিন</h3><p>ছবি বা বড় বোতামে একবার চাপ দিন</p></div>
-      <div class="gstep"><div class="gnum">৩</div><h3>পেয়ে যান</h3><p>দেখুন, পড়ুন বা ডাউনলোড করুন</p></div>
-    </div>
-
     <!-- ZONES -->
     <section id="zones">
-      <span class="step-pill"><i>১</i> ধাপ ১ — ঘর বেছে নিন</span>
       <h2 class="sec-title">আমাদের ঘরগুলো</h2>
       <p class="sec-sub">যে ঘরে যেতে চান, বড় কার্ডটায় একবার চাপ দিন — সঙ্গে সঙ্গে সেখানে পৌঁছে যাবেন।</p>
       <div class="zones" id="zoneGrid"></div>
@@ -422,7 +400,6 @@ section{padding:40px 0 6px;scroll-margin-top:76px}
 
     <!-- COLLECTION -->
     <section id="collection">
-      <span class="step-pill"><i>২</i> ধাপ ২ — পছন্দেরটায় চাপ দিন</span>
       <h2 class="sec-title">ঘরের সবকিছু</h2>
       <p class="sec-sub">নিচের বোতামে ঘর বেছে নিন, তারপর পছন্দের ছবি বা বড় বোতামে চাপ দিন। উপরের খোঁজা বক্সে নাম লিখলেও সরাসরি পেয়ে যাবেন।</p>
       <div class="chips" id="chips"></div>
@@ -434,7 +411,6 @@ section{padding:40px 0 6px;scroll-margin-top:76px}
 
 <!-- STORY SHELF -->
     <section id="stories">
-      <span class="step-pill"><i>📖</i> এক ক্লিকে পড়া শুরু</span>
       <h2 class="sec-title">গল্প ঘর — সরাসরি পড়ুন</h2>
       <p class="sec-sub">শুধু বিখ্যাত বইয়ের উপন্যাস — দেবদাস, পথের পাঁচালী, চোখের বালি, হাজার বছর ধরে, পদ্মা নদীর মাঝি ও লালসালু। মূল বইয়ের কাহিনি লেখকের নামসহ পর্বে পর্বে সাজানো। পছন্দের উপন্যাসে চাপ দিলেই পড়া শুরু।</p>
       <div class="story-shelf" id="storyShelf"></div>
