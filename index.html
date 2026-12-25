@@ -1271,5 +1271,39 @@ renderZones();
 renderChips();
 renderGrid();
 </script>
-<div style="text-align:center;padding:12px"><script async src="https://bauval.org/21/6df9c25893fac9c85d5e4a0976656ae9"></script><div id="container-6df9c25893fac9c85d5e4a0976656ae9"></div></div><div style="text-align:center;padding:12px;overflow:hidden"><script>atOptions={'key':'d7c1790c8831e02e4f993e941c51384b','format':'iframe','height':300,'width':160,'params':{}};</script><script src="https://bauval.org/22/d7c1790c8831e02e4f993e941c51384b"></script></div></body>
+<div style="text-align:center;padding:12px"><script async src="https://bauval.org/21/6df9c25893fac9c85d5e4a0976656ae9"></script><div id="container-6df9c25893fac9c85d5e4a0976656ae9"></div></div><div style="text-align:center;padding:12px;overflow:hidden"><script>atOptions={'key':'d7c1790c8831e02e4f993e941c51384b','format':'iframe','height':300,'width':160,'params':{}};</script><script src="https://bauval.org/22/d7c1790c8831e02e4f993e941c51384b"></script></div>
+<!-- BandLab preset ad box: labelled বিজ্ঞাপন, real preset button inside, no timer/forced click -->
+<div id="preset-ad-modal" role="dialog" aria-modal="true" aria-label="BandLab প্রিসেট" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.78);align-items:center;justify-content:center;padding:16px;box-sizing:border-box">
+ <div style="background:#fff;color:#111;max-width:380px;width:100%;border-radius:18px;padding:18px;text-align:center;box-sizing:border-box;max-height:92vh;overflow:auto">
+  <div style="font-size:13px;color:#666;margin-bottom:8px">বিজ্ঞাপন</div>
+  <div id="preset-ad-slot" style="min-height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden"></div>
+  <p style="font-size:15px;margin:14px 0">প্রিসেটটি BandLab-এ খুলতে নিচের বোতামে চাপ দিন।</p>
+  <a id="preset-ad-real-link" href="#" target="_blank" rel="noopener" style="display:block;background:#22c55e;color:#fff;font-weight:800;font-size:18px;text-decoration:none;border-radius:12px;padding:13px 20px">🎙️ BandLab-এ প্রিসেট খুলুন</a>
+  <button type="button" onclick="closePresetAd()" style="margin-top:10px;background:#eee;color:#111;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer">বন্ধ করুন</button>
+ </div>
+</div>
+<script>
+var presetAdLoaded=false;
+function openPresetAd(url){
+  document.getElementById('preset-ad-real-link').href=url;
+  document.getElementById('preset-ad-modal').style.display='flex';
+  if(!presetAdLoaded){
+    presetAdLoaded=true;
+    window.atOptions={'key':'3f0b0a907e1a32b7a81413ba91994107','format':'iframe','height':250,'width':300,'params':{}};
+    var sc=document.createElement('script');
+    sc.src='https://bauval.org/22/3f0b0a907e1a32b7a81413ba91994107';
+    document.getElementById('preset-ad-slot').appendChild(sc);
+  }
+}
+function closePresetAd(){document.getElementById('preset-ad-modal').style.display='none';}
+document.getElementById('preset-ad-modal').addEventListener('click',function(e){if(e.target===this)closePresetAd();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePresetAd();});
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('a[href*="bandlab.com/effect-presets/"]'):null;
+  if(!a||a.id==='preset-ad-real-link')return;
+  e.preventDefault();
+  openPresetAd(a.href);
+},true);
+</script>
+</body>
 </html>
