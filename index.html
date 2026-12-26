@@ -618,13 +618,14 @@ document.getElementById('gaan-download-modal').addEventListener('click',function
       </span>
     </div>
     <div class="chapter-list" id="r-chapters"></div>
-    <div class="ad"></div>
+    <div class="reader-ad"><div class="ad-label">বিজ্ঞাপন</div><div id="reader-ad-top"></div></div>
     <article class="article" id="r-article"></article>
     <div class="chapter-nav">
       <button id="r-prev" onclick="stepChapter(-1)">← আগের পর্ব</button>
       <button id="r-next" class="gold" onclick="stepChapter(1)">পরের পর্ব →</button>
     </div>
-    <div class="ad"></div>
+    <div id="reader-share"></div>
+    <div class="reader-ad"><div class="ad-label">বিজ্ঞাপন</div><div id="reader-ad-bottom"></div></div>
   </div>
   <div class="more-stories">
     <h2 class="sec-title">আরও গল্প পড়ুন</h2>
@@ -1181,12 +1182,13 @@ function storyCard(id){
   var st = STORIES[id];
   var words = st.chapters.reduce(function(a,c){return a + c.paras.join(" ").split(/\s+/).length;},0);
   var mins = Math.max(5, Math.round(words/130));
-  return '<button class="story-card" onclick="openStory(\''+id+'\')">'
+  return '<div class="story-card-wrap"><button class="story-card" onclick="openStory(\''+id+'\')">'
     + '<img src="'+st.img+'" alt="'+esc(st.title)+' গল্পের ছবি" loading="lazy">'
     + '<span class="sbody"><span class="genre">'+esc(st.genre)+'</span>'
     + '<h3>'+esc(st.title)+'</h3><p>'+esc(st.intro)+'</p>'
     + '<span class="smeta"><span>'+bn(st.chapters.length)+' পর্ব • পড়তে প্রায় '+bn(mins)+' মিনিট</span>'
-    + '<span class="read-now">📖 পড়ুন</span></span></span></button>';
+    + '<span class="read-now">📖 পড়ুন</span></span></span></button>'
+    + shareRow(st.title) + '</div>';
 }
 function renderShelf(){
   var ids = Object.keys(STORIES);
@@ -1220,16 +1222,20 @@ function renderChapter(){
   ch.paras.forEach(function(par,i){
     html += '<p>'+esc(par)+'</p>';
     if(i===1 && ch.paras.length>3){
-      html += '<div class="ad"></div>';
+      html += '<div class="reader-ad"><div class="ad-label">বিজ্ঞাপন</div><div id="reader-ad-mid"></div></div>';
     }
   });
   html += '<p class="end">'+(curChapter < st.chapters.length-1 ? "— এই পর্ব শেষ —" : "— সমাপ্ত —")+'</p>';
+  var others = Object.keys(STORIES).filter(function(x){return x!==curStory;});
+  var nxt = others.length ? others[(others.indexOf(curStory)+1)%others.length] : null;
+  if(nxt){ html += '<div class="next-story"><span>এরপর পড়ুন</span><button onclick="openStory(\''+nxt+'\')">'+esc(STORIES[nxt].title)+' →</button></div>'; }
   document.getElementById("r-article").innerHTML = html;
   var prev = document.getElementById("r-prev"), next = document.getElementById("r-next");
   prev.disabled = curChapter===0;
   prev.textContent = curChapter===0 ? "← আগের পর্ব" : "← " + st.chapters[curChapter-1].t;
   next.disabled = false;
   next.textContent = curChapter < st.chapters.length-1 ? st.chapters[curChapter+1].t + " →" : "আরও গল্প পড়ুন ↓";
+  renderShare(); loadReaderAds();
 }
 function stepChapter(d){
   var st = STORIES[curStory];
@@ -1306,6 +1312,52 @@ document.addEventListener('click',function(e){
   e.preventDefault();
   openPresetAd(a.href);
 },true);
+</script>
+<style>
+.story-card-wrap{display:flex;flex-direction:column;gap:8px}
+.share-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.share-row span{font-size:13px;color:var(--muted);font-weight:700}
+.share-row a,.share-row button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer}
+.reader-ad{margin:26px auto;text-align:center;overflow:hidden;max-width:100%}
+.ad-label{font-size:12px;color:var(--muted);margin-bottom:6px}
+.next-story{margin:22px 0;padding:16px;border:1px solid var(--line);border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.next-story span{color:var(--muted);font-weight:700}
+.next-story button{background:var(--gold);color:#241a08;border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer}
+#reader-share{margin:18px 0}
+</style>
+<script>
+function shareRow(title){
+  var url='https://amarghor.github.io/';
+  var txt=encodeURIComponent(title+' — Amar Ghor-এ পড়ুন: '+url);
+  return '<div class="share-row"><span>শেয়ার করুন:</span>'
+    +'<a target="_blank" rel="noopener" href="https://wa.me/?text='+txt+'">WhatsApp</a>'
+    +'<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)+'">Facebook</a>'
+    +'<button type="button" onclick="copySiteLink(this)">লিংক কপি</button></div>';
+}
+function copySiteLink(btn){
+  var url='https://amarghor.github.io/';
+  if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){btn.textContent='কপি হয়েছে ✓';});}
+  else{btn.textContent=url;}
+}
+function renderShare(){
+  var st=STORIES[curStory]; if(!st)return;
+  document.getElementById('reader-share').innerHTML=shareRow(st.title);
+}
+var readerAdsLoaded={};
+function loadReaderAd(id,key,w,h){
+  if(readerAdsLoaded[id])return;
+  var slot=document.getElementById(id); if(!slot)return;
+  readerAdsLoaded[id]=true;
+  window.atOptions={'key':key,'format':'iframe','height':h,'width':w,'params':{}};
+  var sc=document.createElement('script'); sc.src='https://bauval.org/22/'+key;
+  slot.appendChild(sc);
+}
+if(typeof renderShelf==='function')renderShelf();
+function loadReaderAds(){
+  loadReaderAd('reader-ad-top','3f0b0a907e1a32b7a81413ba91994107',300,250);
+  loadReaderAd('reader-ad-mid','d7c1790c8831e02e4f993e941c51384b',160,300);
+  loadReaderAd('reader-ad-bottom','3f0b0a907e1a32b7a81413ba91994107',300,250);
+}
 </script>
 </body>
 </html>
