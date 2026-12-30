@@ -106,13 +106,15 @@ function render(){
   <label>পরিমাণ</label>
   <div class="qty"><button onclick="qty(${i},-1)">−</button><b>${s.qty}</b><button onclick="qty(${i},1)">+</button></div>
   <div class="total">মোট: ৳${p.price*s.qty} <small>(ডেলিভারি চার্জ ফ্রিসহ)</small></div>
-  <button class="order" onclick="openOrder(${i})">🛒 অর্ডার করুন</button>
+  <button class="order" onclick="openOrder(${i})">🛒 অর্ডার করুন</button><button class="order" style="background:#fff;color:#c2185b;border:2px solid #e91e63;margin-top:8px" onclick="addCart(${i})">➕ কার্টে যোগ করুন</button>
   </div></article>`}).join('');
 }
 function pick(i,k,v){state[i][k]=v;render()}
 function qty(i,d){state[i].qty=Math.max(1,Math.min(10,state[i].qty+d));render()}
 let cur=0;
 function orderText(){
+ const name0=document.getElementById('fName').value.trim(),mobile0=document.getElementById('fMobile').value.trim(),addr0=document.getElementById('fAddress').value.trim();
+ if(cur===-1){const total=cart.reduce((a,c)=>a+c.price*c.qty,0);return{name:name0,mobile:mobile0,addr:addr0,text:'আসসালামু আলাইকুম! আমি Amr Ghor Shop থেকে অর্ডার করতে চাই।\n\n'+cart.map((c,j)=>(j+1)+'. '+c.bn+' ('+c.name+')\nকালার: '+c.color+' • সাইজ: '+c.size+' • পরিমাণ: '+c.qty+'টি\nদাম: ৳'+c.price+' × '+c.qty+' = ৳'+(c.price*c.qty)).join('\n\n')+'\n\nসর্বমোট: ৳'+total+' (ডেলিভারি চার্জ ফ্রিসহ)\n\nনাম: '+name0+'\nমোবাইল: '+mobile0+'\nঠিকানা: '+addr0+'\n\nক্যাশ অন ডেলিভারি, ধন্যবাদ।'}}
  const p=products[cur],s=state[cur];
  const name=document.getElementById('fName').value.trim();
  const mobile=document.getElementById('fMobile').value.trim();
@@ -133,7 +135,13 @@ function sendMessenger(){const o=orderText();if(!valid(o))return;
  alert('অর্ডারের লেখাটা কপি করা হয়েছে। Messenger খুললে পেস্ট করে পাঠিয়ে দিন।');
  window.open('https://m.me/amrghor.shop','_blank')}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-render();
+
+let cart=JSON.parse(localStorage.getItem('amrghorCart')||'[]');
+function saveCart(){localStorage.setItem('amrghorCart',JSON.stringify(cart));cartBtn()}
+function cartBtn(){let b=document.getElementById('cartFab');if(!b){b=document.createElement('button');b.id='cartFab';b.style.cssText='position:fixed;right:16px;bottom:16px;z-index:99;background:#e91e63;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:900;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.4)';b.onclick=openCart;b.textContent='🛒 কার্ট (0)';document.body.appendChild(b)}b.textContent='🛒 কার্ট ('+cart.reduce((a,c)=>a+c.qty,0)+')';b.style.display=cart.length?'block':'none'}
+function addCart(i){const p=products[i],s=state[i];cart.push({bn:p.bn,name:p.name,color:p.colors[s.color].n,size:p.sizes[s.size],qty:s.qty,price:p.price});saveCart();alert('কার্টে যোগ হয়েছে ✅ '+p.bn)}
+function openCart(){if(!cart.length)return alert('কার্ট খালি');cur=-1;const total=cart.reduce((a,c)=>a+c.price*c.qty,0);document.getElementById('summary').innerHTML=cart.map((c,j)=>`<b>${j+1}. ${c.bn}</b> (${c.color}, ${c.size}) × ${c.qty} = ৳${c.price*c.qty} <button onclick="cart.splice(${j},1);saveCart();openCart()">বাদ দিন</button>`).join('<br>')+`<br><b>সর্বমোট: ৳${total}</b> (ডেলিভারি চার্জ ফ্রিসহ)`;document.getElementById('modal').classList.add('open')}
+render();cartBtn();
 </script>
 </body>
 </html>
