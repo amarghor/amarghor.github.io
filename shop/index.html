@@ -56,7 +56,7 @@ footer a{color:#c2185b;font-weight:700}
 <div class="badges"><span>✅ সারা দেশে ক্যাশ অন ডেলিভারি • ডেলিভারি চার্জ ফ্রি</span><span>✅ অগ্রিম টাকা লাগবে না</span><span>✅ পণ্য হাতে পেয়ে টাকা দিন</span></div>
 </header>
 <main>
-<div class="note">পছন্দের পণ্যে কালার ও সাইজ বেছে <b>“অর্ডার করুন”</b> চাপ দিন। নাম, মোবাইল আর ঠিকানা দিলেই অর্ডার আমাদের WhatsApp-এ চলে আসবে। ডেলিভারি চার্জ এলাকা অনুযায়ী ফোনে জানিয়ে দেওয়া হবে।</div>
+<div class="note">পছন্দের পণ্যে কালার ও সাইজ বেছে <b>“অর্ডার করুন”</b> চাপ দিন। নাম, মোবাইল আর ঠিকানা দিলেই অর্ডার আমাদের WhatsApp-এ চলে আসবে। সারা দেশে ডেলিভারি চার্জ ফ্রি — দামের মধ্যেই সব ধরা আছে।</div>
 <div class="grid" id="grid"></div>
 </main>
 <footer>Amr Ghor Shop • <a href="https://www.facebook.com/amrghor.shop">Facebook Page</a> • <a href="../">আমার ঘর সাইটে ফিরুন</a><br>অর্ডার করতে সমস্যা হলে পেজের ইনবক্সে মেসেজ দিন।</footer>
@@ -71,7 +71,7 @@ footer a{color:#c2185b;font-weight:700}
 <div class="err" id="err">নাম, সঠিক মোবাইল নম্বর আর ঠিকানা দিন।</div>
 <button class="wa" onclick="sendWhatsApp()">✅ WhatsApp-এ অর্ডার পাঠান</button>
 <button class="msg" onclick="sendMessenger()">Messenger-এ অর্ডার পাঠান</button>
-<p style="margin-top:12px;font-size:14px;color:#7a5a68">অগ্রিম কোনো টাকা লাগবে না। পণ্য হাতে পেয়ে ডেলিভারি চার্জসহ টাকা পরিশোধ করবেন। ডেলিভারি চার্জ ফোনে জানিয়ে দেওয়া হবে।</p>
+<p style="margin-top:12px;font-size:14px;color:#7a5a68">অগ্রিম কোনো টাকা লাগবে না। ডেলিভারি চার্জ ফ্রি — পণ্য হাতে পেয়ে শুধু এই মোট টাকাটাই পরিশোধ করবেন, বাড়তি কিছু না।</p>
 </div></div>
 
 <script>
@@ -98,14 +98,14 @@ function render(){
   return `<article class="card">
   <img class="main" src="${p.colors[s.color].img}" alt="${p.bn} - ${p.colors[s.color].n}">
   <div class="body"><h2>${p.bn}</h2><div>${p.name}</div>
-  <div class="price">৳${p.price} <small>+ ডেলিভারি চার্জ</small></div>
+  <div class="price">৳${p.price} <small>ডেলিভারি চার্জ ফ্রি</small></div>
   <label>কালার: ${p.colors[s.color].n}</label>
   <div class="swatches">${p.colors.map((c,j)=>`<button class="sw ${j===s.color?'on':''}" onclick="pick(${i},'color',${j})"><i style="background:${c.c}"></i>${c.n}</button>`).join('')}</div>
   <label>${p.sizeLabel}</label>
   <div class="sizes">${p.sizes.map((z,j)=>`<button class="sz ${j===s.size?'on':''}" onclick="pick(${i},'size',${j})">${z}</button>`).join('')}</div>
   <label>পরিমাণ</label>
   <div class="qty"><button onclick="qty(${i},-1)">−</button><b>${s.qty}</b><button onclick="qty(${i},1)">+</button></div>
-  <div class="total">মোট: ৳${p.price*s.qty} <small>(ডেলিভারি চার্জ ছাড়া)</small></div>
+  <div class="total">মোট: ৳${p.price*s.qty} <small>(ডেলিভারি চার্জ ফ্রিসহ)</small></div>
   <button class="order" onclick="openOrder(${i})">🛒 অর্ডার করুন</button>
   </div></article>`}).join('');
 }
@@ -118,10 +118,10 @@ function orderText(){
  const mobile=document.getElementById('fMobile').value.trim();
  const addr=document.getElementById('fAddress').value.trim();
  return {name,mobile,addr,text:
-`আসসালামু আলাইকুম! আমি Amr Ghor Shop থেকে অর্ডার করতে চাই।\n\nপণ্য: ${p.bn} (${p.name})\nকালার: ${p.colors[s.color].n}\n${p.sizeLabel}: ${p.sizes[s.size]}\nপরিমাণ: ${s.qty}টি\nদাম: ৳${p.price} × ${s.qty} = ৳${p.price*s.qty} (ডেলিভারি চার্জ ছাড়া)\n\nনাম: ${name}\nমোবাইল: ${mobile}\nঠিকানা: ${addr}\n\nক্যাশ অন ডেলিভারি • ডেলিভারি চার্জ ফ্রিতে পাঠাবেন, ধন্যবাদ।`};
+`আসসালামু আলাইকুম! আমি Amr Ghor Shop থেকে অর্ডার করতে চাই।\n\nপণ্য: ${p.bn} (${p.name})\nকালার: ${p.colors[s.color].n}\n${p.sizeLabel}: ${p.sizes[s.size]}\nপরিমাণ: ${s.qty}টি\nদাম: ৳${p.price} × ${s.qty} = ৳${p.price*s.qty} (ডেলিভারি চার্জ ফ্রিসহ)\n\nনাম: ${name}\nমোবাইল: ${mobile}\nঠিকানা: ${addr}\n\nক্যাশ অন ডেলিভারি • ডেলিভারি চার্জ ফ্রিতে পাঠাবেন, ধন্যবাদ।`};
 }
 function openOrder(i){cur=i;const p=products[i],s=state[i];
- document.getElementById('summary').innerHTML=`<b>${p.bn}</b><br>কালার: ${p.colors[s.color].n} • ${p.sizeLabel}: ${p.sizes[s.size]} • পরিমাণ: ${s.qty}টি<br><b>মোট: ৳${p.price*s.qty}</b> (ডেলিভারি চার্জ ছাড়া, ফোনে জানানো হবে)`;
+ document.getElementById('summary').innerHTML=`<b>${p.bn}</b><br>কালার: ${p.colors[s.color].n} • ${p.sizeLabel}: ${p.sizes[s.size]} • পরিমাণ: ${s.qty}টি<br><b>মোট: ৳${p.price*s.qty}</b> (ডেলিভারি চার্জ ফ্রিসহ, বাড়তি কিছু লাগবে না)`;
  document.getElementById('modal').classList.add('open');}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 function valid(o){const ok=o.name&&/^01[3-9]\d{8}$/.test(o.mobile.replace(/[\s-]/g,''))&&o.addr.length>=8;
