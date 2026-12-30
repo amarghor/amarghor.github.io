@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amarghor.github.io/sitemap.xml
